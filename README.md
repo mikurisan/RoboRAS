@@ -2,7 +2,7 @@
 
 这是 **RoboRAS 中文课程的文档站源码**，不是机器人驱动仓库。以 [RoboRAS `728facc`](https://github.com/Roboparty/RoboRAS/tree/728facc) 为基线，围绕“仿真能夹住，真机为什么抓空”组织了 18 个单元、11 个编号实验和一份结课诊断任务。
 
-**[课程目录](docs/README.md) · [开始第一课](docs/pages/start.md) · [安装环境](docs/pages/setup.md) · [实验包](docs/media/roboras-labs.zip) · [排障与自测](docs/pages/clinic.md)**
+**[在线阅读](https://mikurisan.github.io/RoboRAS/) · [课程目录](docs/README.md) · [开始第一课](docs/pages/start.md) · [安装环境](docs/pages/setup.md) · [实验包](docs/media/roboras-labs.zip) · [排障与自测](docs/pages/clinic.md)**
 
 ## 做实验，不需要构建网页
 
