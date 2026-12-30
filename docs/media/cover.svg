@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 410" fill="none">
+<defs><pattern id="cross" x="0" y="0" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M3 0V6M0 3H6" stroke="#659e98"/></pattern><pattern id="b" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M0 0h18v18H0zm18 18h18v18H18z" fill="#448a83"/></pattern></defs>
+<g opacity=".27"><rect x="875" width="525" height="410" fill="url(#cross)"/><g transform="matrix(1 .18 -1 .46 1093 252)"><rect width="198" height="126" fill="url(#b)"/><path d="M-150 0H300M-150 126H300M0 -35V240M198 -35V240" stroke="#38837a"/></g>
+<g stroke="#2d716e" stroke-width="2"><path d="M1160 172L999 310 1191 339Z" stroke-dasharray="5 5"/><path d="M1324 318V174L1267 61 1161 124V155" stroke-width="29" stroke-linejoin="round"/><path d="M1324 318V174L1267 61 1161 124V155" stroke="#cff2e8" stroke-width="25" stroke-linejoin="round"/>
+<g fill="#effbf9"><circle cx="1324" cy="174" r="21"/><circle cx="1267" cy="61" r="20"/><circle cx="1161" cy="124" r="18"/><rect x="1127" y="154" width="66" height="23" rx="6"/><circle cx="1160" cy="166" r="7"/></g><path d="M1281 352V325H1368V352ZM1136 226V191H1184V226" stroke-width="7"/></g></g>
+</svg>

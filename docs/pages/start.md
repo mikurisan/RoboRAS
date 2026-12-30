@@ -1,61 +1,66 @@
 +++
-summary = "Preview the sample site, rename it, and write your first chapter in Markdown."
-nav_title = "Your first chapter"
-numbered = false
-meta = "Setup · Preview · Editing"
+summary = "先看一次抓空：是桌子量错了、相机看偏了，还是夹爪晚到了？用这三个问题认识 RoboRAS。"
+nav_title = "RoboRAS 能解决什么"
+meta = "入门 · 先看图"
 hero = { theme = "start" }
 +++
-# Build a docs site with Markdown
+# 从一次抓空认识 RoboRAS
 
-This handbook uses the template you’re about to edit. The wave in the header is a sample. You can [change its color or use your own image](headers.md) on any page. Start with the site title to see how a change in one file appears across the site.
+仿真里的两根手指刚好夹住瓶子，真实的夹爪却在瓶子左边合上。把所有动作都向右挪 5 毫米，眼前这一次也许能成功。可换到桌角，偏差会不会更大？如果先停稳再夹就能成功，还应该改位置吗？
 
-## Preview the site
+**RoboRAS（Robot Reality-Alignment System）用测量来回答这些问题。** 它用机载相机、标定板和关节反馈估计真实系统的几何与响应，再把估计值及其不确定性带入仿真。我们以双臂 Piper 为主线，最后再看轮式机械臂 RPW1 和人形机器人 RP1。
 
-Install Node.js 24 and uv. From the repository root, run:
+这里的“具身”可以从一个循环理解：**看见瓶子 → 决定怎么动 → 手臂执行 → 再看瓶子**。把图像和关节读数等观测变成动作的规则，叫**策略**。如果虚拟夹爪收到命令就瞬间闭合，真夹爪却需要一段时间，同一条策略在两个世界里就会遇到不同的下一帧。RoboRAS 主要处理的是这个循环里的相机、机器人模型和仿真环境。
 
-```bash
-npm ci
-npm run preview
-```
+## 先认出桌边的五个角色
 
-Open `http://127.0.0.1:8000/` in your browser. Leave the server running. After each edit, run `npm run build` in a second terminal and refresh the page. Press `Ctrl+C` in the first terminal to stop the server.
+![一条机械臂固定在底座上，头相机看向两块板和指尖，腕相机看向桌面](../media/bench.svg)
 
-## Rename the site
+图中只画了一条臂，实际 Piper 流程左右各一条。蓝色视线随手腕移动，绿色视线来自固定的头相机。为了便于辨认，图中的棋盘省略了编码，不能用于打印标定。
 
-In `docs/site.toml`, change `title` to the name of your project. It appears on the home page, at the top of the sidebar, and in the browser tab. Use `brand` for the shorter name in the breadcrumb.
+- **底座和关节**：底座是机械臂的起点。编码器报告每个关节转了多少，由此可以算出末端法兰的位置和朝向。法兰是安装工具的连接面。
+- **头相机**：从外部看桌面与手指，提供一把不随手腕运动的尺。它本身的位置也需要估计。
+- **腕相机**：装在末端，看到不同角度的板。若它相对法兰装歪了，转动手腕时偏差方向也会跟着变。
+- **A、B 板**：A 平放给出共同原点；B 倾斜，补充另一朝向的几何约束。格子尺寸必须实测。
+- **指尖标签**：让头相机直接看到手指上的已知图案。腕相机能把板看准，并不自动意味着手指真的到了那里。
 
-```toml
-title = "North Shore Field Guide"
-brand = "North Shore"
-```
+## 把“像不像”拆成四次检验
 
-## Write your first chapter
+| 问题 | 先做的对照 | 读什么结果 |
+| --- | --- | --- |
+| 场景尺寸对吗 | 把重建的桌边和物体轮廓画回原图 | 叠加图、未参与拟合的地标误差 |
+| 静止时手在哪里 | 给定实测关节角，预测腕相机看到的角点和头相机看到的指尖 | 未参加拟合的姿态上，像素、毫米和角度各差多少 |
+| 运动时手在哪里 | 给真机和模型同一串带时间戳的命令 | 关节跟踪误差、夹爪开度误差、时间滞后 |
+| 换一轮还可靠吗 | 拆开姿态重拟合，再拿新数据复查 | 两次估计的差是否符合预测的不确定性 |
 
-Replace the contents of `docs/pages/start.md` with the example below. The two `+++` lines enclose the page settings. The first Markdown heading becomes the chapter title.
+例如，手以 0.2 m/s 匀速接近物体时，晚 40 ms 就会落后约 8 mm。静止后偏差消失，是优先检查时间戳和控制器的理由，还不能据此认定控制器坏了。
 
-```markdown
-+++
-summary = "Record the time, location, and visibility at your observation site."
-hero = { theme = "map" }
-+++
-# Your first observation
+## 从实物到仿真，再回到实物
 
-Before you leave, check that your camera and data logger show the same time.
+<figure class="flow-figure">
+<div class="flow-line"><div><b>Real → Sim</b><span>用照片、尺寸和反馈拟合模型</span></div><i aria-hidden="true">→</i><div><b>误差建模</b><span>保留参数之间的相关性</span></div><i aria-hidden="true">→</i><div><b>仿真采集</b><span>按误差分布生成不同的仿真回合</span></div><i aria-hidden="true">→</i><div><b>Sim → Real</b><span>用独立观测检验迁移效果</span></div></div>
+<figcaption>同一台设备要有一个可信的标定中心，也要知道这个中心可能偏多少。</figcaption>
+</figure>
 
-## Mark the location
+**标定**是从观测反推未知参数，例如腕相机在法兰上偏了多少。**域随机化（DR）**让仿真回合之间的参数有所变化，以覆盖仍然可能出现的偏差。**零样本迁移**在这里说的是仿真训练的策略不再用真实任务示范微调就进行真机测试，不是完全不接触真机。采集标定数据仍然需要实物。
 
-Record the site name and coordinates so you can return to the same spot.
-```
+这份代码能重建工作台、拟合几何与控制模型、估算不确定性、导出随机化配置、组织仿真数据采集和做日检。它**没有提供从任意桌面照片自动认识全部物体、训练任意策略并安全部署到真机的一键程序**。`episode.hdf5` 是数据，不是会抓瓶子的模型权重。
 
-Replace the entire `[groups]` section in `docs/site.toml` with these two lines. Rebuild the site. The table of contents should now list only your new chapter.
+## 选一条能走完的路
 
-```toml
-[groups]
-"Field notes" = ["start"]
-```
+| 手头资源 | 怎么读 | 最终交付 |
+| --- | --- | --- |
+| 普通 Linux 电脑 | 从[环境](setup.md)开始；真机小节只读，仿真采集读接口 | 合成场景、分层求解、控制器实验、协方差、G5 样本和日检报告 |
+| 已有标定档案 | 先学[坐标](frames.md)，再查[求解档案](solve.md)和[协方差](uncertainty.md) | 独立验证记录，必要时重新导出配置 |
+| 有实验室与带教人员 | 先走完离线课，再学[双板调查](survey.md)、[采集](capture.md)及[日检](daily.md) | 核对现场、数据和安全条件；存在阻断就停下 |
+| 有 GPU 和完整资产包 | 从[采样](sampling.md)到[仿真采集](collection.md) | 可追溯到种子、模型和回读的回合数据 |
 
-<div class="note"><strong>Edit the source files.</strong> Each build replaces <code>dist/</code>. Any changes you make directly to the generated HTML will be lost.</div>
+## 源码先读哪一层
 
-## Share the handbook
+`ras/__main__.py` 是命令行入口；`ras/align/robot/` 负责检测、几何、规划与通用求解。`ras/robots/piper/` 处理这款机械臂的几何、相机、驱动和运行时。`piper/` 则是组合这些能力的实验脚本。遇到同名词，先看自己在运行哪一层。
 
-Run `npm run build`. For readers without a network connection, [package the entire site](offline.md#package). For a permanent web address, [publish it on GitHub Pages](deploy.md).
+其余目录可以按问题找：`scene/` 看桌面，`core/` 看数学和评估，`daily_check/` 看今天是否仍然有效，`dr_collect/` 看如何造数据。`tests/test_opensource_smoke.py` 是查找小型输入样例的好地方。`project_page/` 是项目展示，不是运行入口。
+
+<details class="exercise"><summary>自测：如果桌边投影正确，能否跳过控制器标定？</summary><p>不能。静态图片没有包含命令何时下发、关节何时起动、多久停稳的信息。你还需要一段带时间戳的命令和反馈。</p></details>
+
+本手册以本地 RoboRAS `728facc`（`pyproject.toml` 版本 `0.2.0`）为基线。图示和数值练习用于解释实现，未复现实机成功率。引用原项目时请查根目录 `README.md` 的 Citation 与 `LICENSE`；RoboRAS 使用非商业研究许可，不能把文档站模板的许可当成源码许可。

@@ -1,25 +1,23 @@
-lang = "en"
-brand = "Docs Pages"
-title = "Writing Technical Docs"
-description = "Build a searchable Markdown handbook for GitHub Pages and offline reading."
-footer = ["Docs Pages · Writing Technical Docs", "Markdown · GitHub Pages"]
-web_fonts = true
+lang = "zh-CN"
+brand = "RoboRAS 实验手册"
+title = "从一张照片到机器人仿真"
+description = "给第一次接触机器人标定的同学。用两块标定板、一组虚拟机械臂和可以复查的实验结果，学会判断仿真与现实差在哪里。"
+footer = ["RoboRAS 实验手册 · 中文版", "源码基线 728facc · 0.2.0"]
+web_fonts = false
 
 [home]
-title = "Table of contents"
-hero = { theme = "course" }
-eyebrow = "Template guide"
-meta = ["Markdown", "Offline reading"]
-action = "Get started"
-hint = "New to the template? Preview the sample site before replacing the chapters."
-heading = "Table of contents"
-intro = "Follow the chapters in order to build your first site, or jump to a topic below."
+title = "RoboRAS 学习路线"
+hero = { theme = "start", image = "cover.svg" }
+eyebrow = "具身机器人实验课 · Real → Sim → Real"
+meta = ["Python", "含无硬件实验"]
+action = "开始第一课"
+hint = "没有机械臂？先走离线路线。所有会让设备运动的步骤都与练习分开。"
+heading = "学习路线"
+intro = "顺序阅读可以完成一份标定诊断报告。复习时，可按术语或文件名搜索小节，例如 PnP、task.json、SAEP。"
 
-# The order sets chapter numbers and navigation. File names determine the URLs.
 [groups]
-"Getting started" = ["start"]
-"Organizing your site" = ["structure", "offline"]
-"Writing chapters" = ["markdown", "code", "math", "figures"]
-"Design" = ["headers", "layout"]
-"Publishing" = ["deploy", "checks"]
-"Reference" = ["reference"]
+"一 · 先跑出一个场景" = ["start", "setup", "scene"]
+"二 · 理解机器人看到的世界" = ["frames", "camera", "survey", "motion"]
+"三 · 从观测到标定" = ["capture", "solve", "manifold", "control"]
+"四 · 估计误差并带入仿真" = ["uncertainty", "saep", "sampling", "collection"]
+"五 · 检验与迁移" = ["daily", "platforms", "clinic"]

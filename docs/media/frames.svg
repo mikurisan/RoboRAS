@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" font-family="sans-serif" font-size="17" fill="#244259">
+<title>同一个点在标定板坐标和 USD 世界坐标中的表示</title>
+<defs><g id="plane"><path d="M49 182L149 132H327L227 182Z" fill="#dbe9ef" stroke="#afc9d5"/><path d="M149 132L227 182M99 157H277M239 132L139 182" stroke="white" stroke-width="2"/><path d="M199 157L199 87" stroke="#ce652d" stroke-width="2" stroke-dasharray="5 4"/><circle cx="199" cy="87" r="6" fill="#ce652d"/><text x="213" y="93" fill="#ae5023">P</text><path d="M149 132H314l-12 -5v10l12 -5" fill="#187967" stroke="#187967" stroke-width="3"/><text x="306" y="118" fill="#187967">x</text><circle cx="149" cy="132" r="4"/></g></defs>
+<rect width="370" height="310" rx="14" fill="#f4f8fc"/><rect x="390" width="370" height="310" rx="14" fill="#edf7f5"/>
+<use href="#plane"/><use href="#plane" x="390"/>
+<g font-size="19" font-weight="bold" text-anchor="middle"><text x="185" y="35">A 板 · 标定坐标</text><text x="575" y="35">USD · 水平桌面</text></g>
+<g stroke="#2d6eb0" fill="#2d6eb0" stroke-width="3"><path d="M149 132L34 189L42 179L47 189L34 189M539 132L656 74L648 84L643 74L656 74"/></g>
+<g stroke="#7951a1" fill="#7951a1" stroke-width="3"><path d="M149 132V231L144 221H154L149 231M539 132V59L544 69H534L539 59"/></g>
+<text x="24" y="213" fill="#2d6eb0">y</text><text x="667" y="77" fill="#2d6eb0">y</text><text x="162" y="230" fill="#7951a1">z</text><text x="515" y="68" fill="#7951a1">z</text>
+<g text-anchor="middle" font-size="18"><text x="185" y="276">P = (0.10, 0.05, −0.04) m</text><text x="575" y="276">P = (0.10, −0.05, 0.04) m</text></g>
+</svg>

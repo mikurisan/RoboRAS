@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 390" fill="none" font-family="sans-serif" font-size="17">
+<title>桌面、腕相机、指尖和头相机怎样连接</title>
+<defs>
+<pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M0 32V0H32" stroke="#dde8ec"/></pattern>
+<pattern id="board" width="26" height="26" patternUnits="userSpaceOnUse"><rect width="26" height="26" fill="white"/><path d="M0 0h13v13H0zm13 13h13v13H13z" fill="#2e4658"/></pattern>
+</defs>
+<rect width="760" height="390" rx="18" fill="#f3f8fa"/><rect x="16" y="16" width="728" height="358" rx="12" fill="url(#grid)"/>
+<path d="M42 301H719L657 351H10Z" fill="#d7e4eb"/><path d="M42 300H719" stroke="#526c7d" stroke-width="3"/>
+<path d="M549 73L295 258 582 299Z" fill="#269a8816"/><path d="M549 73L311 250M549 73L455 298M549 73L593 246" stroke="#228b7a" stroke-width="2" stroke-dasharray="6 4"/>
+<path d="M354 183L413 299H504Z" fill="#297add15"/><path d="M354 183L413 299M354 183L504 299" stroke="#3174ba" stroke-dasharray="6 4" stroke-width="2"/>
+<g stroke="#324e64" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"><path d="M99 286V222L182 86 308 147 308 199"/></g>
+<path d="M99 286V222L182 86 308 147 308 199" stroke="#adc8d6" stroke-width="15" stroke-linejoin="round"/>
+<g fill="#f5fbff" stroke="#324e64" stroke-width="7"><circle cx="99" cy="222" r="18"/><circle cx="182" cy="86" r="19"/><circle cx="308" cy="147" r="17"/></g>
+<path d="M56 299V283H137V299M280 253V212H335V253" stroke="#324e64" stroke-width="11"/><path d="M341 168H308" stroke="#324e64" stroke-width="7"/>
+<rect x="322" y="232" width="24" height="24" rx="2" fill="#ce652d"/><path d="M329 238h10v6h-6v6h-4Z" fill="white"/>
+<g transform="translate(351 177) rotate(-26)"><rect x="-23" y="-15" width="46" height="28" rx="7" fill="#2874b9"/><circle r="8" fill="#d9eeff"/></g>
+<g transform="translate(550 66) rotate(18)"><rect x="-43" y="-16" width="86" height="32" rx="10" fill="#197965"/><circle r="10" fill="#dcf6ec"/><circle cx="-29" r="4" fill="#dcf6ec"/><circle cx="29" r="4" fill="#dcf6ec"/></g>
+<g fill="url(#board)" stroke="#405e70"><rect x="392" y="295" width="121" height="19" transform="skewX(-6) translate(32 0)"/><path d="M551 299L591 239H677L637 299Z"/></g>
+<g font-weight="600"><text x="502" y="32" fill="#146b59">头相机</text><text x="383" y="158" fill="#255f98">腕相机</text><text x="184" y="262" fill="#ab4e23">指尖标签</text><text x="38" y="160" fill="#30495c">关节反馈</text><text x="60" y="332" fill="#30495c">底座</text><text x="398" y="341" fill="#30495c">A 板 · 平放</text><text x="567" y="221" fill="#30495c">B 板 · 倾斜</text></g>
+<path d="M260 253H298L318 244" stroke="#ca6739" stroke-width="1.7"/><path d="M83 167L94 199" stroke="#526c7d" stroke-width="1.7"/>
+</svg>

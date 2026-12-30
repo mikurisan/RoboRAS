@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" font-family="sans-serif" font-size="17" fill="#234457">
+<title>同一姿态的两轮观测必须在一起分组</title>
+<rect width="760" height="280" rx="16" fill="#f3f7fb"/><g fill="#e1eeff"><rect x="130" y="59" width="378" height="171" rx="12"/></g><rect x="527" y="59" width="214" height="171" rx="12" fill="#dbf0ea"/>
+<g text-anchor="middle" font-weight="600"><text x="319" y="37" fill="#215b9d">训练集 · 按姿态分折</text><text x="633" y="37" fill="#1a7261">留出集 · 不参与选型</text></g>
+<g text-anchor="middle"><text x="66" y="99">姿态组</text><text x="66" y="153">第 1 轮</text><text x="66" y="209">第 2 轮</text><text x="228" y="99">left-00</text><text x="410" y="99">left-01</text><text x="633" y="99">left-09</text></g>
+<defs><g id="pair"><rect width="68" height="40" rx="8" fill="white"/><rect x="74" width="68" height="40" rx="8" fill="white"/><text x="27" y="26">A</text><text x="102" y="26">B</text></g></defs>
+<use href="#pair" x="157" y="125"/><use href="#pair" x="157" y="181"/><use href="#pair" x="339" y="125"/><use href="#pair" x="339" y="181"/><use href="#pair" x="562" y="125"/>
+<path d="M318 76V215" stroke="#91b1da" stroke-dasharray="4 4"/>
+<text x="633" y="207" text-anchor="middle" fill="#337568">本例只拍一轮</text><text x="380" y="260" font-size="15" text-anchor="middle">每格是一块板的一行观测，内含多个角点；同一列不能拆到训练和留出两边。</text>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 468" font-family="sans-serif" font-size="17" fill="#183c51" text-anchor="middle">
+  <title>三条独立的教学数据路线</title>
+  <desc>单板与尺量生成场景包。双板与虚拟关节产生求解档案，再计算协方差、导出配置和日检。阶跃命令和反馈辨识控制器。这三组数据不是同一次测量。</desc>
+  <defs><marker id="a" orient="auto" refX="6" refY="3" markerWidth="7" markerHeight="6"><path d="M0 0L6 3L0 6Z" fill="#55788d"/></marker></defs>
+  <rect width="700" height="468" rx="16" fill="#f3f7fa"/>
+  <g stroke="#55788d" stroke-width="2" fill="none" marker-end="url(#a)"><path d="M112 88v39"/><path d="M350 88v39"/><path d="M588 88v39"/><path d="M350 185v37"/><path d="M350 281v38"/><path d="M350 370v15H192v20"/><path d="M350 370v15H508v20"/><path d="M460 251H568v154" stroke-dasharray="6 4"/></g>
+  <g fill="#dcebf9"><rect x="16" y="25" width="192" height="63" rx="9"/><rect x="16" y="128" width="192" height="57" rx="9"/></g>
+  <g fill="#f7e8d6"><rect x="492" y="25" width="192" height="63" rx="9"/><rect x="492" y="128" width="192" height="57" rx="9"/></g>
+  <g fill="#d7eee9"><rect x="233" y="25" width="234" height="63" rx="9"/><rect x="233" y="128" width="234" height="57" rx="9"/><rect x="233" y="223" width="234" height="58" rx="9"/><rect x="233" y="320" width="234" height="50" rx="9"/><rect x="61" y="406" width="262" height="44" rx="9"/><rect x="377" y="406" width="262" height="44" rx="9"/></g>
+  <g font-weight="bold"><text x="112" y="51">单板图 + 尺量</text><text x="350" y="51">双板图 + 底座初值</text><text x="588" y="51">命令 + 反馈</text></g>
+  <g font-size="15"><text x="112" y="74">场景重建</text><text x="350" y="74">调查与名义模型</text><text x="588" y="74">控制器辨识</text><text x="450" y="114">加入虚拟腕部观测</text><text x="588" y="310" text-anchor="start">冻结模型</text><text x="588" y="332" text-anchor="start">留出评分</text></g>
+  <text x="112" y="153">workcell/</text><text x="112" y="174">场景包</text><text x="350" y="153">solve/task.json</text><text x="350" y="174">训练 + 留出</text><text x="588" y="153">driver.json</text><text x="588" y="174">时间响应</text>
+  <text x="350" y="247">solve/calibration.json</text><text x="350" y="270">分层求解结果</text><text x="350" y="351">cov/　协方差与拆半检查</text><text x="192" y="434">dr_main5_config.json</text><text x="508" y="434">recheck/result.json</text>
+</svg>
